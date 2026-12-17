@@ -95,5 +95,45 @@ bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>
 								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
 {
 //add your solution here!
+	unsigned int size = board.size();
 
+	if(r >= size || c >= size)
+	{
+		return false;
+	}
+
+	std::string temp = word + board[r][c];
+
+	bool wordFound = false;
+	bool prefixFound = false;
+
+	if(dict.find(temp) != dict.end())
+	{
+		wordFound = true;
+	}
+	if(prefix.find(temp) != prefix.end())
+	{
+		prefixFound = true;
+	}
+
+	if(wordFound == false && prefixFound == false)
+	{
+		return false;
+	}
+
+	bool rec = boggleHelper(dict, prefix, board, temp, result, r+dr, c+dc, dr, dc);
+
+	if(wordFound == true && rec == false)
+	{
+		result.insert(temp);
+	}
+
+	if(wordFound || rec)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 }
